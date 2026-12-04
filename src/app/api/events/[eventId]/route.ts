@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { auth, authOrigin } from "@/lib/auth";
 import {
   eventTypes,
@@ -33,13 +34,18 @@ export async function GET(
   }
 
   try {
-    const [event, session] = await Promise.all([
-      eventsCollection.findOne({
-        _id: new ObjectId(eventId),
-        eventDate: { $gt: new Date() },
-      }),
-      auth.api.getSession({ headers: request.headers }),
-    ]);
+    const session = await auth.api.getSession({ headers: request.headers });
+    if (!session) {
+      return Response.json(
+        { error: "Please log in to view event details." },
+        { status: 401 },
+      );
+    }
+
+    const event = await eventsCollection.findOne({
+      _id: new ObjectId(eventId),
+      eventDate: { $gt: new Date() },
+    });
 
     if (!event) {
       return Response.json({ error: "Event not found." }, { status: 404 });
@@ -55,12 +61,12 @@ export async function GET(
         location: event.location,
         eventDate: event.eventDate.toISOString(),
         participantCount: event.joinedUserIds?.length ?? 0,
-        isJoined: session
-          ? (event.joinedUserIds ?? []).includes(session.user.id)
-          : false,
+        isCreator: session.user.id === event.createdByUserId,
+        isJoined: (event.joinedUserIds ?? []).includes(session.user.id),
       },
     });
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Unable to load event details.", error);
     return Response.json(
       { error: "Unable to load event details." },

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import EventDetails from "@/app/components/EventDetails";
+import EventDetails, {
+  type EventDetailsEvent,
+} from "@/app/components/EventDetails";
 import {
   resolveEventThumbnailUrl,
-  type UpcomingEvent,
 } from "@/lib/event-types";
+import { requireAuthenticatedUser } from "@/lib/require-authenticated-user";
 import { getServerUrl } from "@/lib/server-url";
 
 export const metadata: Metadata = {
@@ -42,11 +45,19 @@ async function EventDetailsContent({
   params: Promise<{ eventId: string }>;
 }) {
   const { eventId } = await params;
+  await requireAuthenticatedUser(
+    `/upcoming-events/${encodeURIComponent(eventId)}`,
+  );
+
   const serverUrl = getServerUrl();
+  const requestHeaders = await headers();
 
   const response = await fetch(
     new URL(`/api/events/${encodeURIComponent(eventId)}`, serverUrl),
-    { cache: "no-store" },
+    {
+      cache: "no-store",
+      headers: { cookie: requestHeaders.get("cookie") ?? "" },
+    },
   );
   if (!response.ok) notFound();
 
@@ -68,11 +79,11 @@ async function EventDetailsContent({
   }
 
   const eventDetails = {
-    ...(event as UpcomingEvent),
+    ...(event as EventDetailsEvent),
     thumbnailUrl: resolveEventThumbnailUrl(
-      (event as UpcomingEvent).thumbnailUrl,
+      (event as EventDetailsEvent).thumbnailUrl,
       serverUrl,
     ),
   };
-  return <EventDetails event={eventDetails} />;
+  return <EventDetails event={eventDetails} serverUrl={serverUrl} />;
 }

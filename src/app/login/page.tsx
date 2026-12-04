@@ -32,6 +32,18 @@ function LoginFieldIcon({ name }: { name: "email" | "lock" }) {
   );
 }
 
+function getCallbackURL() {
+  const callbackURL = new URLSearchParams(window.location.search).get(
+    "callbackURL",
+  );
+  if (!callbackURL?.startsWith("/")) return "/";
+
+  const target = new URL(callbackURL, window.location.origin);
+  return target.origin === window.location.origin
+    ? `${target.pathname}${target.search}${target.hash}`
+    : "/";
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const { refetch: refreshSession } = authClient.useSession();
@@ -47,10 +59,11 @@ export default function LoginPage() {
 
     const formData = new FormData(event.currentTarget);
     try {
+      const callbackURL = getCallbackURL();
       const { error } = await authClient.signIn.email({
         email: String(formData.get("email") ?? ""),
         password: String(formData.get("password") ?? ""),
-        callbackURL: "/",
+        callbackURL,
       });
 
       if (error) {
@@ -59,7 +72,7 @@ export default function LoginPage() {
       }
 
       await refreshSession();
-      router.replace("/");
+      router.replace(callbackURL);
       router.refresh();
     } catch (error) {
       setErrorMessage(
@@ -77,9 +90,10 @@ export default function LoginPage() {
     setPendingAction("google");
 
     try {
+      const callbackURL = getCallbackURL();
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL,
       });
 
       if (error) {

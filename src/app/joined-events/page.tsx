@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import JoinedEventsList from "@/app/components/JoinedEventsList";
+import { requireAuthenticatedUser } from "@/lib/require-authenticated-user";
 import { getServerUrl } from "@/lib/server-url";
 
 export const metadata: Metadata = {
@@ -8,6 +10,24 @@ export const metadata: Metadata = {
 };
 
 export default function JoinedEventsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-[60vh] bg-white px-6 py-12 dark:bg-slate-950">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Checking your account...
+          </p>
+        </main>
+      }
+    >
+      <AuthenticatedJoinedEventsPage />
+    </Suspense>
+  );
+}
+
+async function AuthenticatedJoinedEventsPage() {
+  await requireAuthenticatedUser("/joined-events");
+
   return (
     <main className="min-h-[60vh] bg-white dark:bg-slate-950">
       <section className="border-b border-emerald-100 bg-[#f1f8f2] transition-colors dark:border-slate-800 dark:bg-slate-900">

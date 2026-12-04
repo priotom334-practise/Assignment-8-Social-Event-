@@ -178,7 +178,9 @@ export default function UpcomingEventsList({
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {(limit === undefined ? events : events.slice(0, limit)).map(
-              (event) => (
+              (event) => {
+                const eventDate = new Date(event.eventDate);
+                return (
                 <Link
                   key={event.id}
                   href={`/upcoming-events/${event.id}`}
@@ -201,15 +203,16 @@ export default function UpcomingEventsList({
                     <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                       {new Intl.DateTimeFormat(undefined, {
                         dateStyle: "medium",
+                      }).format(eventDate)}
+                    </p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                      {new Intl.DateTimeFormat(undefined, {
                         timeStyle: "short",
-                      }).format(new Date(event.eventDate))}
+                      }).format(eventDate)}
                     </p>
                     <h2 className="mt-2 text-xl font-bold text-slate-950 dark:text-white">
                       {event.title}
                     </h2>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                      {event.description}
-                    </p>
                     <p className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
                       <svg
                         aria-hidden="true"
@@ -226,12 +229,17 @@ export default function UpcomingEventsList({
                       </svg>
                       <span className="truncate">{event.location}</span>
                     </p>
-                    <p className="mt-4 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
+                      {event.participantCount}{" "}
+                      {event.participantCount === 1 ? "person" : "people"} joined
+                    </p>
+                    <p className="mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                       View event details <span aria-hidden="true">→</span>
                     </p>
                   </div>
                 </Link>
-              ),
+                );
+              },
             )}
           </div>
         )}

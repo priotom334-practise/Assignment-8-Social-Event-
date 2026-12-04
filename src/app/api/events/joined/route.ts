@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { eventsCollection } from "@/lib/events";
 
@@ -34,6 +35,7 @@ export async function GET(request: Request) {
       })),
     });
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Unable to load joined events.", error);
     return Response.json(
       { error: "Unable to load joined events." },

@@ -153,7 +153,9 @@ export default function JoinedEventsList({
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
+          {events.map((event) => {
+            const eventDate = new Date(event.eventDate);
+            return (
             <article
               key={event.id}
               className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
@@ -179,17 +181,22 @@ export default function JoinedEventsList({
                   <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                     {new Intl.DateTimeFormat(undefined, {
                       dateStyle: "medium",
+                    }).format(eventDate)}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    {new Intl.DateTimeFormat(undefined, {
                       timeStyle: "short",
-                    }).format(new Date(event.eventDate))}
+                    }).format(eventDate)}
                   </p>
                   <h2 className="mt-2 text-xl font-bold text-slate-950 group-hover:text-emerald-800 dark:text-white dark:group-hover:text-emerald-300">
                     {event.title}
                   </h2>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    {event.description}
-                  </p>
                   <p className="mt-3 truncate text-sm text-slate-600 dark:text-slate-300">
                     {event.location}
+                  </p>
+                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
+                    {event.participantCount}{" "}
+                    {event.participantCount === 1 ? "person" : "people"} joined
                   </p>
                 </div>
               </Link>
@@ -204,7 +211,8 @@ export default function JoinedEventsList({
                 </button>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>
