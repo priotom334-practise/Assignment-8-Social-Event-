@@ -47,32 +47,48 @@ export default function Features() {
   return (
     <section
       aria-labelledby="features-heading"
-      className="bg-white px-6 py-16 transition-colors dark:bg-slate-950 sm:px-8 sm:py-20 lg:px-8"
+      className="relative isolate overflow-hidden bg-white px-6 py-20 transition-colors dark:bg-slate-950 sm:px-8 sm:py-24 lg:px-8"
     >
+      <div
+        aria-hidden="true"
+        className="absolute -right-32 top-10 -z-10 size-96 rounded-full bg-emerald-100/70 blur-3xl dark:bg-emerald-950/30"
+      />
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300 sm:text-sm">
-            Find your way to make a difference
-          </p>
-          <h2
-            id="features-heading"
-            className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl"
-          >
-            Our Features
-          </h2>
-          <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-            Everything you need to connect with your neighbors and care for
-            your community.
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300 sm:text-sm">
+              A little effort. A lot of heart.
+            </p>
+            <h2
+              id="features-heading"
+              className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl"
+            >
+              Good things grow when we do them together.
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
+            Find a simple way to show up today, and build the kind of
+            neighborhood you want to live in.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {features.map((feature, index) => (
             <article
               key={feature.title}
-              className="group rounded-2xl border border-emerald-100 bg-[#f8fbf8] p-6 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:bg-white hover:shadow-lg hover:shadow-emerald-950/5 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-800 dark:hover:bg-slate-800"
+              className={`group relative overflow-hidden rounded-[1.65rem] border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                index === 0
+                  ? "border-emerald-800 bg-gradient-to-br from-emerald-700 via-emerald-800 to-[#063a2e] text-white shadow-lg shadow-emerald-950/15 hover:shadow-emerald-950/25"
+                  : "border-slate-200 bg-[#fbfdfb] text-slate-900 shadow-sm hover:border-emerald-200 hover:shadow-emerald-950/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:border-emerald-800"
+              }`}
             >
-              <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-100 text-emerald-800 transition-colors group-hover:bg-emerald-700 group-hover:text-white dark:bg-emerald-950 dark:text-emerald-300">
+              <span
+                className={`grid size-12 place-items-center rounded-2xl transition-colors ${
+                  index === 0
+                    ? "bg-lime-300 text-emerald-950"
+                    : "bg-emerald-100 text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white dark:bg-emerald-950 dark:text-emerald-300 dark:group-hover:bg-emerald-700"
+                }`}
+              >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -86,10 +102,31 @@ export default function Features() {
                   {feature.icon}
                 </svg>
               </span>
-              <h3 className="mt-5 text-base font-semibold text-slate-900 dark:text-slate-100">
+              <span
+                className={`absolute right-6 top-6 text-xs font-bold tracking-[0.14em] ${
+                  index === 0
+                    ? "text-emerald-100/70"
+                    : "text-slate-400 dark:text-slate-500"
+                }`}
+              >
+                0{index + 1}
+              </span>
+              <h3
+                className={`mt-7 text-lg font-bold ${
+                  index === 0
+                    ? "text-white"
+                    : "text-slate-900 dark:text-slate-100"
+                }`}
+              >
                 {feature.title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              <p
+                className={`mt-2 text-sm leading-6 ${
+                  index === 0
+                    ? "text-emerald-50/80"
+                    : "text-slate-600 dark:text-slate-300"
+                }`}
+              >
                 {feature.description}
               </p>
             </article>

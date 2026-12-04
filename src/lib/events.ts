@@ -13,6 +13,7 @@ export interface EventRecord {
   createdByEmail: string;
   createdByUserId: string;
   createdAt: Date;
+  joinedUserIds?: string[];
 }
 
 export const eventsCollection =

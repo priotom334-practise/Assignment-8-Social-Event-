@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import UpcomingEventsList from "@/app/components/UpcomingEventsList";
+import { getServerUrl } from "@/lib/server-url";
 
 export const metadata: Metadata = {
   title: "Upcoming Events | CommunityCare",
@@ -35,7 +36,7 @@ export default function UpcomingEventsPage() {
           </div>
         </div>
       </section>
-      <UpcomingEventsList />
+      <UpcomingEventsList serverUrl={getServerUrl()} />
     </main>
   );
 }

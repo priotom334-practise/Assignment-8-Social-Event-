@@ -35,7 +35,7 @@ export default function AuthNavActions() {
   }
 
   return (
-    <div className="relative flex h-full items-center gap-1.5 sm:gap-3">
+    <div className="relative flex h-full items-center gap-1 sm:gap-3">
       {session ? (
         <>
           <div
@@ -205,7 +205,7 @@ export default function AuthNavActions() {
         <>
           <Link
             href="/login"
-            className="hidden whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold text-slate-700 transition-colors hover:text-emerald-700 dark:text-white/85 dark:hover:text-white sm:inline-flex sm:px-3 sm:text-sm"
+            className="inline-flex whitespace-nowrap rounded-full px-0.5 py-2 text-[10px] font-semibold text-slate-700 transition-colors hover:text-emerald-700 dark:text-white/85 dark:hover:text-white sm:px-3 sm:text-sm"
           >
             Log in
           </Link>

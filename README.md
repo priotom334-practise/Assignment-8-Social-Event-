@@ -25,6 +25,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 Authentication uses Better Auth with MongoDB for email/password accounts and Google sign-in. Configure these values in `.env`:
 
 - `BETTER_AUTH_URL` — the app's public base URL (for local development, `http://localhost:3000`)
+- `SERVER_URL` — the separate event API server base URL (for local development, `http://localhost:5000`)
 - `BETTER_AUTH_SECRET` — a private, randomly generated secret of at least 32 characters
 - `MONGODB_URI` — the MongoDB connection string
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — Google OAuth credentials
@@ -35,9 +36,13 @@ Profile photos are stored in the same MongoDB database using GridFS. Uploads acc
 
 ## Events
 
-Signed-in users can create community events with a future date and time. Event records are stored in the MongoDB `events` collection, including the creator's email and user ID. Upcoming events are listed on the Upcoming Events page.
+Signed-in users can create community events with a future date and a start time from 9:00 AM to 8:00 PM, in 30-minute increments. Event records are stored in the MongoDB `events` collection, including the creator's email and user ID. The home page highlights the six nearest events, and creators can manage events until they start.
 
 Event thumbnails can be uploaded as JPG, PNG, or WebP files up to 5 MB, or supplied as an image URL. Uploaded thumbnails are stored in MongoDB GridFS.
+
+### Frontend event details update
+
+The event details UI is now backend-independent. Event-related frontend requests use `SERVER_URL`: `GET /api/events`, `GET /api/events/:eventId`, `POST /api/events`, `GET /api/events/managed`, `PATCH /api/events/:eventId`, `GET /api/events/joined`, and `DELETE /api/events/:eventId/join`. The browser includes credentials for account-specific event requests. The separate backend must provide these endpoints, their expected event response shapes, and credentialed CORS for the frontend origin. Authentication and profile endpoints remain part of the frontend app.
 
 ## Learn More
 

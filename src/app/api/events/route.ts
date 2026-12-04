@@ -1,5 +1,9 @@
 import { auth, authOrigin } from "@/lib/auth";
-import { eventTypes, type EventType } from "@/lib/event-types";
+import {
+  eventTypes,
+  isEventTime,
+  type EventType,
+} from "@/lib/event-types";
 import { eventThumbnailBucket } from "@/lib/event-thumbnails";
 import { eventsCollection } from "@/lib/events";
 import {
@@ -41,6 +45,7 @@ export async function GET() {
         thumbnailUrl: event.thumbnailUrl,
         location: event.location,
         eventDate: event.eventDate.toISOString(),
+        participantCount: event.joinedUserIds?.length ?? 0,
       })),
     });
   } catch (error) {
@@ -54,7 +59,11 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== authOrigin) {
+  if (
+    origin &&
+    origin !== new URL(request.url).origin &&
+    origin !== authOrigin
+  ) {
     return Response.json({ error: "Invalid request origin." }, { status: 403 });
   }
 
@@ -102,6 +111,7 @@ export async function POST(request: Request) {
     typeof payload.get("location") === "string"
       ? String(payload.get("location")).trim()
       : "";
+  const eventTimeValue = payload.get("eventTime");
   const eventDateValue = payload.get("eventDate");
   const thumbnailEntry = payload.get("thumbnail");
   if (thumbnailEntry !== null && !(thumbnailEntry instanceof File)) {
@@ -145,6 +155,12 @@ export async function POST(request: Request) {
   if (location.length < 2 || location.length > 200) {
     return Response.json(
       { error: "Location must be between 2 and 200 characters." },
+      { status: 400 },
+    );
+  }
+  if (!isEventTime(eventTimeValue)) {
+    return Response.json(
+      { error: "Choose an event time between 9:00 AM and 8:00 PM." },
       { status: 400 },
     );
   }
@@ -204,6 +220,7 @@ export async function POST(request: Request) {
       createdByEmail: session.user.email,
       createdByUserId: session.user.id,
       createdAt: new Date(),
+      joinedUserIds: [],
     });
 
     return Response.json(
