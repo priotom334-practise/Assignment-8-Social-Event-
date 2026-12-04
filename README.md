@@ -1,24 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# 🌍 ComunityCare
 
-First, run the development server:
+### *Small actions. Big community impact.*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A full-stack platform that brings people together to organize and join social-good events — from **tree plantation** and **winter cloth distribution** to **food drives** and **community clean-ups**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+<br/>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+[Live Demo](#) · [Report a Bug](../../issues) · [Request a Feature](../../issues)
+
+</div>
+
+---
+
+## 📖 About the Project
+
+**ComunityCare** is a community-driven event management platform built to make social-good activities easier to organize and easier to join. Anyone can create an event for a cause they care about, and anyone else can discover it and take part — turning good intentions into real, organized action.
+
+Instead of scattered social media posts and word-of-mouth, EventHub gives organizers and volunteers one dedicated place to **plan, discover, and participate**.
+
+---
+
+## ✨ Key Features
+
+| | Feature | Description |
+|---|---|---|
+| 🗓️ | **Create Events** | Organize your own event with title, description, date, location, and category. |
+| 🤝 | **Join Events** | Browse events created by other users and join the ones you care about. |
+| 🌱 | **Cause-Based Categories** | Tree plantation, winter cloth distribution, food distribution, and clean-up drives. |
+| 👥 | **Community Participation** | Connect organizers and volunteers in one shared space. |
+| 🔐 | **User Accounts** | Secure authentication so every user can manage their own events and participation. |
+| 📱 | **Responsive Design** | A smooth experience across desktop, tablet, and mobile. |
+
+---
+
+## 🎯 Supported Event Types
+
+<div align="center">
+
+| 🌳 Plantation | 🧥 Winter Cloth Distribution | 🍲 Food Distribution | 🧹 Clean-Up Drives |
+|:---:|:---:|:---:|:---:|
+| Grow a greener future | Keep people warm in winter | Fight hunger together | Keep our surroundings clean |
+
+</div>
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- [Next.js](https://nextjs.org/) — React framework for fast, SEO-friendly pages
+- [TypeScript](https://www.typescriptlang.org/) — type-safe, maintainable code
+- JavaScript, HTML5, CSS3
+
+**Backend**
+- [Node.js](https://nodejs.org/) — JavaScript runtime
+- [Express.js](https://expressjs.com/) — REST API and server logic
+
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v18 or later
+- npm or yarn
+- A configured database (see `.env` below)
 
 ## Authentication
 
@@ -30,31 +83,40 @@ Authentication uses Better Auth with MongoDB for email/password accounts and Goo
 - `MONGODB_URI` — the MongoDB connection string
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — Google OAuth credentials
 
-Add `${BETTER_AUTH_URL}/api/auth/callback/google` as an authorized redirect URI in the Google OAuth client. Keep all secret values out of source control.
 
-Profile photos are stored in the same MongoDB database using GridFS. Uploads accept JPG, PNG, and WebP files up to 5 MB.
+## 📂 Project Structure
 
-## Events
+```
+├── client/          # Next.js + TypeScript frontend
+│   ├── app/         # Pages and routes
+│   ├── components/  # Reusable UI components
+│   └── ...
+├── server/          # Express + Node.js backend
+│   ├── routes/      # API routes
+│   ├── controllers/ # Request handlers
+│   ├── models/      # Data models
+│   └── ...
+└── README.md
+```
 
-Signed-in users can create community events with a future date and a start time from 9:00 AM to 8:00 PM, in 30-minute increments. Event records are stored in the MongoDB `events` collection, including the creator's email and user ID. The home page highlights the six nearest events, and creators can manage events until they start.
+---
 
-Event thumbnails can be uploaded as JPG, PNG, or WebP files up to 5 MB, or supplied as an image URL. Uploaded thumbnails are stored in MongoDB GridFS.
+## 🗺️ Roadmap
 
-### Frontend event details update
+- [x] Create and join events
+- [x] Cause-based event categories
+- [ ] Event search and filters
+- [ ] Notifications and reminders
+- [ ] Volunteer profiles and impact history
+- [ ] Event photo gallery
 
-The event details UI is now backend-independent. Event-related frontend requests use `SERVER_URL`: `GET /api/events`, `GET /api/events/:eventId`, `POST /api/events`, `GET /api/events/managed`, `PATCH /api/events/:eventId`, `GET /api/events/joined`, and `DELETE /api/events/:eventId/join`. The browser includes credentials for account-specific event requests. The separate backend must provide these endpoints, their expected event response shapes, and credentialed CORS for the frontend origin. Authentication and profile endpoints remain part of the frontend app.
+---
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+<div align="center">
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 💚 Built with purpose
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+*If you like this project, please consider giving it a ⭐ — it helps a lot!*
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</div>
