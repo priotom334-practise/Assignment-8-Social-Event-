@@ -34,7 +34,7 @@ export default function JoinedEventsList({
     async function loadEvents() {
       try {
         const response = await fetch(
-          new URL("/api/events/joined", serverUrl),
+          "/api/backend/events/joined",
           {
             cache: "no-store",
             credentials: "include",
@@ -92,7 +92,7 @@ export default function JoinedEventsList({
     setLeavingEventId(eventId);
     try {
       const response = await fetch(
-        new URL(`/api/events/${encodeURIComponent(eventId)}/join`, serverUrl),
+        `/api/backend/events/${encodeURIComponent(eventId)}/join`,
         {
           method: "DELETE",
           credentials: "include",

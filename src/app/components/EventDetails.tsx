@@ -20,10 +20,8 @@ function getErrorMessage(result: unknown, fallback: string) {
 
 export default function EventDetails({
   event,
-  serverUrl,
 }: {
   event: EventDetailsEvent;
-  serverUrl: string;
 }) {
   const [isJoined, setIsJoined] = useState(event.isJoined ?? false);
   const [participantCount, setParticipantCount] = useState(
@@ -37,10 +35,7 @@ export default function EventDetails({
     setIsJoining(true);
     try {
       const response = await fetch(
-        new URL(
-          `/api/events/${encodeURIComponent(event.id)}/join`,
-          serverUrl,
-        ),
+        `/api/backend/events/${encodeURIComponent(event.id)}/join`,
         { method: "POST", credentials: "include" },
       );
       const result: unknown = await response.json();

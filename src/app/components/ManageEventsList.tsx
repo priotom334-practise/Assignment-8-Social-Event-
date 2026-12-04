@@ -47,7 +47,7 @@ export default function ManageEventsList({
     async function loadEvents() {
       try {
         const response = await fetch(
-          new URL("/api/events/managed", serverUrl),
+          "/api/backend/events/managed",
           { cache: "no-store", credentials: "include" },
         );
         const result: unknown = await response.json();
@@ -135,7 +135,7 @@ export default function ManageEventsList({
 
     try {
       const response = await fetch(
-        new URL(`/api/events/${encodeURIComponent(eventId)}`, serverUrl),
+        `/api/backend/events/${encodeURIComponent(eventId)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },

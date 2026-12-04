@@ -85,5 +85,5 @@ async function EventDetailsContent({
       serverUrl,
     ),
   };
-  return <EventDetails event={eventDetails} serverUrl={serverUrl} />;
+  return <EventDetails event={eventDetails} />;
 }

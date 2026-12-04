@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import CreateEventForm from "./CreateEventForm";
 import { requireAuthenticatedUser } from "@/lib/require-authenticated-user";
-import { getServerUrl } from "@/lib/server-url";
 
 export default function CreateEventPage() {
   return (
@@ -22,5 +21,5 @@ export default function CreateEventPage() {
 async function AuthenticatedCreateEventPage() {
   await requireAuthenticatedUser("/create-event");
 
-  return <CreateEventForm serverUrl={getServerUrl()} />;
+  return <CreateEventForm />;
 }

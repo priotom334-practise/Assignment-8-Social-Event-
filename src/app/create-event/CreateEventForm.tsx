@@ -35,7 +35,7 @@ function updateEventDateMinimum(dateInput: HTMLInputElement | null) {
   dateInput.min = getLocalDateTimeValue(minimumDate).split("T")[0];
 }
 
-export default function CreateEventForm({ serverUrl }: { serverUrl: string }) {
+export default function CreateEventForm() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const eventDateInputRef = useRef<HTMLInputElement>(null);
@@ -130,7 +130,7 @@ export default function CreateEventForm({ serverUrl }: { serverUrl: string }) {
 
     try {
       formData.set("eventDate", parsedEventDate.toISOString());
-      const response = await fetch(new URL("/api/events", serverUrl), {
+      const response = await fetch("/api/backend/events", {
         method: "POST",
         body: formData,
         credentials: "include",

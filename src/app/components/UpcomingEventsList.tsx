@@ -26,7 +26,7 @@ export default function UpcomingEventsList({
 
     async function loadEvents() {
       try {
-        const response = await fetch(new URL("/api/events", serverUrl), {
+        const response = await fetch("/api/backend/events", {
           cache: "no-store",
         });
         const result: unknown = await response.json();
