@@ -237,7 +237,7 @@ export default function ManageEventsList({
             </Link>
           </div>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => {
               const canEdit =
                 currentTime !== null &&

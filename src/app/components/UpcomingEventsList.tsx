@@ -131,7 +131,7 @@ export default function UpcomingEventsList({
           <div
             role="status"
             aria-label="Loading upcoming events"
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {Array.from({ length: limit ?? 6 }, (_, index) => (
               <div
@@ -176,7 +176,7 @@ export default function UpcomingEventsList({
             </Link>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {(limit === undefined ? events : events.slice(0, limit)).map(
               (event) => {
                 const eventDate = new Date(event.eventDate);
